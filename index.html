@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Livret Stagiaire – Hygiène Alimentaire (14 h) | BA FORMATION</title>
+  <style>
+    :root {
+      --navy: #0e3a5d;
+      --teal: #007791;
+      --blue-soft: #eff6ff;
+      --teal-soft: #f0fdfa;
+      --amber-soft: #fffbeb;
+      --amber-border: #d97706;
+      --green-soft: #f0fdf4;
+      --green-border: #15803d;
+      --red-soft: #fef2f2;
+      --red-border: #dc2626;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --tab-height: 58px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 48px;
+    }
+
+    /* En-tête organisme */
+    .top-brand {
+      background: #ffffff;
+      border-bottom: 3px solid var(--teal);
+      padding: 14px 16px;
+      text-align: center;
+    }
+
+    .brand-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-logo-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .hex-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--navy), var(--teal));
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+
+    .brand-title h1 {
+      font-size: 1.05rem;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    .brand-title p {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .brand-contact {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    /* Barre d'onglets collante (navigation directe par chapitre) */
+    .tabs-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--navy);
+      box-shadow: 0 3px 10px rgba(14, 58, 93, 0.22);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+    }
+
+    .tabs-list {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      list-style: none;
+      padding: 6px 8px;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      padding: 8px 13px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--navy);
+      border-color: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+
+    .tab-badge {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--teal);
+      color: #ffffff;
+    }
+
+    .tab-btn.active .tab-badge {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    /* Conteneur principal */
+    .container {
+      max-width: 960px;
+      margin: 20px auto;
+      padding: 0 14px;
+    }
+
+    .chapter-panel {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .chapter-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Bannière de mission / chapitre */
+    .mission-header {
+      background: linear-gradient(135deg, var(--navy) 0%, #164e78 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      border-left: 6px solid var(--teal);
+      box-shadow: 0 4px 14px rgba(14, 58, 93, 0.14);
+    }
+
+    .mission-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #7dd3fc;
+      margin-bottom: 4px;
+    }
+
+    .mission-header h2 {
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    .mission-obj {
+      font-size: 0.92rem;
+      color: #e2e8f0;
+      font-style: italic;
+    }
+
+    /* Cartes de contenu */
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .card h3 {
+      color: var(--navy);
+      font-size: 1.08rem;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    ul.clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    ul.clean-list li {
+      padding-left: 16px;
+      position: relative;
+      font-size: 0.95rem;
+    }
+
+    ul.clean-list li::before {
+      content: "•";
+      color: var(--teal);
+      font-weight: 900;
+      position: absolute;
+      left: 0;
+    }
+
+    /* Tableaux responsives */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 10px 0 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th {
+      background: var(--navy);
+      color: #ffffff;
+      text-align: left;
+      padding: 10px 12px;
+      font-weight: 600;
+    }
+
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    td:first-child {
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    /* Encarts pédagogiques */
+    .callout {
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      border-left: 5px solid var(--teal);
+      background: var(--teal-soft);
+    }
+
+    .callout-title {
+      font-weight: 800;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--teal);
+      margin-bottom: 5px;
+    }
+
+    .callout.blue {
+      background: var(--blue-soft);
+      border-left-color: var(--navy);
+    }
+    .callout.blue .callout-title { color: var(--navy); }
+
+    .callout.amber {
+      background: var(--amber-soft);
+      border-left-color: var(--amber-border);
+    }
+    .callout.amber .callout-title { color: var(--amber-border); }
+
+    .callout.green {
+      background: var(--green-soft);
+      border-left-color: var(--green-border);
+    }
+    .callout.green .callout-title { color: var(--green-border); }
+
+    /* Bouton solution interactive */
+    details.solution-box {
+      margin-top: 12px;
+      background: var(--amber-soft);
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+
+    details.solution-box summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: #b45309;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.solution-box summary::after {
+      content: "Afficher la solution ▼";
+      font-size: 0.8rem;
+      background: #f59e0b;
+      color: #fff;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    details.solution-box[open] summary::after {
+      content: "Masquer ▲";
+    }
+
+    details.solution-box .sol-content {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #fbbf24;
+      font-size: 0.92rem;
+    }
+
+    /* Grille parcours page d'accueil */
+    .missions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .mission-tile {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--teal);
+      border-radius: 10px;
+      padding: 14px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      text-align: left;
+    }
+
+    .mission-tile:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(14, 58, 93, 0.1);
+      border-top-color: var(--navy);
+    }
+
+    .mission-tile.jour2 {
+      border-top-color: #d97706;
+    }
+
+    .mission-tile .m-num {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+
+    .mission-tile.jour2 .m-num {
+      color: #b45309;
+    }
+
+    .mission-tile h4 {
+      font-size: 1rem;
+      color: var(--navy);
+      margin: 4px 0;
+    }
+
+    .mission-tile p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Schémas CSS propres (Marche en avant, Réception, PMS) */
+    .flow-diagram {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .flow-zone {
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .flow-zone.sale {
+      background: var(--red-soft);
+      border: 1.5px solid #fca5a5;
+    }
+
+    .flow-zone.propre {
+      background: var(--green-soft);
+      border: 1.5px solid #86efac;
+    }
+
+    .flow-zone-title {
+      font-weight: 800;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .flow-zone.sale .flow-zone-title { color: #b91c1c; }
+    .flow-zone.propre .flow-zone-title { color: #15803d; }
+
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 8px;
+    }
+
+    .flow-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .flow-box strong {
+      display: block;
+      color: var(--navy);
+      font-size: 0.9rem;
+    }
+
+    .flow-box span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Cases à cocher interactives */
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .checklist label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.93rem;
+      cursor: pointer;
+    }
+
+    .checklist input[type="checkbox"] {
+      margin-top: 4px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--teal);
+      flex-shrink: 0;
+    }
+
+    /* Quiz interactif */
+    .quiz-item {
+      padding: 12px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .quiz-item:last-child {
+      border-bottom: none;
+    }
+
+    .quiz-q {
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 6px;
+    }
+
+    .quiz-opt {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .quiz-opt.correct {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+      color: #14532d;
+      font-weight: 700;
+    }
+
+    .quiz-opt.wrong {
+      background: var(--red-soft);
+      border-color: var(--red-border);
+      color: #7f1d1d;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+
+    .btn-primary:hover {
+      background: var(--teal);
+    }
+
+    /* Navigation bas de page (Précédent / Suivant) */
+    .chapter-footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .nav-step-btn {
+      background: #ffffff;
+      color: var(--navy);
+      border: 1.5px solid var(--navy);
+      border-radius: 8px;
+      padding: 9px 15px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .nav-step-btn.next {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .nav-step-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* Footer organisme */
+    .site-footer {
+      max-width: 960px;
+      margin: 28px auto 0;
+      padding: 16px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    /* Mode impression / export PDF : affiche tous les chapitres proprement */
+    @media print {
+      .tabs-nav, .chapter-footer-nav, .btn-primary { display: none !important; }
+      .chapter-panel { display: block !important; page-break-after: always; }
+      body { background: #ffffff; padding: 0; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- En-tête BA FORMATION -->
+  <header class="top-brand">
+    <div class="brand-inner">
+      <div class="brand-logo-group">
+        <div class="hex-badge">BA</div>
+        <div class="brand-title">
+          <h1>BA FORMATION · Hygiène Alimentaire (14 h)</h1>
+          <p>Restauration commerciale · Arrêté du 12 février 2024 &amp; Décret n° 2025-922</p>
+        </div>
+      </div>
+      <div class="brand-contact">
+        <strong>4, rue du Pont Ancien – 78300 Poissy</strong><br />
+        contact@ba-formation.fr · 06 62 16 60 41 · NDA : 11 78 83415 78
+      </div>
+    </div>
+  </header>
+
+  <!-- Barre d'onglets collante permettant d'accéder directement à chaque chapitre -->
+  <nav class="tabs-nav" aria-label="Navigation des chapitres du livret">
+    <ul class="tabs-list" role="tablist">
+      <li><button class="tab-btn active" data-target="accueil" role="tab">Accueil</button></li>
+      <li><button class="tab-btn" data-target="mission1" role="tab"><span class="tab-badge">M1</span> Enjeux &amp; TIAC</button></li>
+      <li><button class="tab-btn" data-target="mission2" role="tab"><span class="tab-badge">M2</span> Dangers &amp; Allergènes</button></li>
+      <li><button class="tab-btn" data-target="mission3" role="tab"><span class="tab-badge">M3</span> Froid, Chaud &amp; Nettoyage</button></li>
+      <li><button class="tab-btn" data-target="mission4" role="tab"><span class="tab-badge">M4</span> Bons Gestes (Atelier 1)</button></li>
+      <li><button class="tab-btn" data-target="mission5" role="tab"><span class="tab-badge">M5</span> Contrôle &amp; Alim'confiance</button></li>
+      <li><button class="tab-btn" data-target="mission6" role="tab"><span class="tab-badge">M6</span> PMS &amp; HACCP</button></li>
+      <li><button class="tab-btn" data-target="mission7" role="tab"><span class="tab-badge">M7</span> Imprévu &amp; Traçabilité</button></li>
+      <li><button class="tab-btn" data-target="memo" role="tab">Mémo &amp; Chiffres</button></li>
+      <li><button class="tab-btn" data-target="quiz" role="tab">Quiz &amp; Plan d'action</button></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+
+    <!-- ==================== ONGLET 0 : ACCUEIL ==================== -->
+    <section id="accueil" class="chapter-panel active">
+      <div class="mission-header">
+        <div class="mission-tag">Livret stagiaire numérique interactif · 14 heures (2 journées)</div>
+        <h2>Hygiène alimentaire adaptée à la restauration commerciale</h2>
+        <div class="mission-obj">Cliquez directement sur un onglet ci-dessus ou sur une carte ci-dessous pour accéder au chapitre souhaité.</div>
+      </div>
+
+      <div class="callout blue">
+        <div class="callout-title">Cadre réglementaire &amp; habilitation</div>
+        <p style="font-size:0.92rem;">
+          <strong>Obligation légale (art. L. 233-4 CRPM) :</strong> tout établissement de restauration commerciale doit compter dans son effectif au moins une personne formée en hygiène alimentaire.<br />
+          <strong>Dispenses prévues :</strong> détention d'un diplôme ou titre professionnel de niveau ≥ 3 listé par arrêté, ou justification de <strong>3 ans d'expérience</strong> comme gestionnaire ou exploitant d'une entreprise du secteur alimentaire.<br />
+          <strong>Organisme autorisé :</strong> BA FORMATION (SIRET : 510 045 826 00037 · NDA : 11 78 83415 78 · Autorisation DRIAAF Île-de-France · Arrêté du 12 février 2024 &amp; Décret n° 2025-922 du 6 septembre 2025).
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Accès direct aux 7 missions et outils pratiques</h3>
+        <div class="missions-grid">
+          <button class="mission-tile" onclick="openTab('mission1')">
+            <div class="m-num">Jour 1 · Mission 1 (1 h 30)</div>
+            <h4>Comprendre les enjeux</h4>
+            <p>Danger vs risque, les 5 M et enjeux d'une TIAC.</p>
+          </button>
+          <button class="mission-tile" onclick="openTab('mission2')">
+            <div class="m-num">Jour 1 · Mission 2 (2 h 00)</div>
+            <h4>Démasquer les dangers</h4>
+            <p>Bactéries, virus, parasites, zone +3/+63 °C, 14 allergènes.</p>
+          </button>
+          <button class="mission-tile" onclick="openTab('mission3')">
+            <div class="m-num">Jour 1 · Mission 3 (1 h 30)</div>
+            <h4>Froid, chaud et propreté</h4>
+            <p>Températures légales, marche en avant, Sinner &amp; PND.</p>
+          </button>
+          <button class="mission-tile" onclick="openTab('mission4')">
+            <div class="m-num">Jour 1 · Mission 4 (2 h 00 · Atelier 1)</div>
+            <h4>Les bons gestes</h4>
+            <p>Tenue, lavage des mains en 7 étapes, réception, FIFO/FEFO.</p>
+          </button>
+          <button class="mission-tile jour2" onclick="openTab('mission5')">
+            <div class="m-num">Jour 2 · Mission 5 (2 h 00)</div>
+            <h4>Prêt pour le contrôle</h4>
+            <p>Paquet Hygiène, DDPP/délégataires, Alim'confiance.</p>
+          </button>
+          <button class="mission-tile jour2" onclick="openTab('mission6')">
+            <div class="m-num">Jour 2 · Mission 6 (2 h 00)</div>
+            <h4>PMS et méthode HACCP</h4>
+            <p>Les 4 piliers du PMS, GBPH et 7 principes HACCP.</p>
+          </button>
+          <button class="mission-tile jour2" onclick="openTab('mission7')">
+            <div class="m-num">Jour 2 · Mission 7 (2 h 00 · Atelier 2)</div>
+            <h4>Gérer l'imprévu</h4>
+            <p>Autocontrôles, étiquetage secondaire, panne &amp; RappelConso.</p>
+          </button>
+          <button class="mission-tile jour2" onclick="openTab('memo')">
+            <div class="m-num">Outil · Aide-mémoire</div>
+            <h4>Mémo de poche</h4>
+            <p>Les 10 règles d'or et tous les repères chiffrés.</p>
+          </button>
+          <button class="mission-tile jour2" onclick="openTab('quiz')">
+            <div class="m-num">Jour 2 · Séquence 8 (1 h 00)</div>
+            <h4>Grand Quiz &amp; Plan d'action</h4>
+            <p>Testez vos acquis en 8 questions et préparez votre plan.</p>
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Mode d'emploi du livret</h3>
+        <ul class="clean-list">
+          <li><strong>L'essentiel :</strong> les règles réglementaires, températures et méthodes synthétisées en tableaux clairs.</li>
+          <li><strong>Le saviez-vous ? :</strong> un repère concret à appliquer immédiatement en cuisine ou en salle.</li>
+          <li><strong>À vous de jouer :</strong> un défi interactif avec solution dépliable pour vérifier vos réflexes.</li>
+          <li><strong>Mission accomplie :</strong> cochez vos acquis à la fin de chaque chapitre.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================== MISSION 1 ==================== -->
+    <section id="mission1" class="chapter-panel">
+      <div class="mission-header">
+        <div class="mission-tag">Jour 1 · Mission 1 · Séquence 1 (1 h 30)</div>
+        <h2>Comprendre les enjeux de l'hygiène alimentaire</h2>
+        <div class="mission-obj">Objectif : distinguer danger et risque sanitaire, identifier les 5 M et mesurer les enjeux d'une TIAC.</div>
+      </div>
+
+      <div class="card">
+        <h3>L'essentiel</h3>
+        <ul class="clean-list">
+          <li><strong>Danger :</strong> tout agent biologique (bactérie, virus, parasite, toxine), chimique (détergent, pesticide), physique (verre, métal, plastique) ou allergène présent dans un aliment et susceptible d'avoir un effet néfaste sur la santé. <em>Ex. : salmonelles dans des œufs crus.</em></li>
+          <li><strong>Risque :</strong> la probabilité d'apparition de cet effet néfaste, combinée à sa gravité. <em>Ex. : mayonnaise maison oubliée plusieurs heures à température ambiante.</em></li>
+          <li><strong>TIAC (Toxi-Infection Alimentaire Collective) :</strong> apparition d'au moins <strong>2 cas similaires</strong> d'une symptomatologie, en général gastro-intestinale, attribuables à une même origine alimentaire. Déclaration obligatoire auprès de l'ARS ou de la DDPP.</li>
+          <li><strong>Les 3 enjeux :</strong> <strong>sanitaire</strong> (protéger les clients, notamment les personnes fragiles), <strong>juridique</strong> (responsabilité civile et pénale de l'exploitant, fermeture administrative) et <strong>économique</strong> (perte de clientèle et d'image).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Les 5 M : d'où viennent les contaminations ?</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:26%;">Le M</th>
+                <th>Origines et exemples concrets</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Matière</td><td>Viandes, volailles, œufs coquille, végétaux terreux, coquillages contaminés dès l'origine.</td></tr>
+              <tr><td>Main-d'œuvre</td><td>Personnel : mains souillées, cheveux, toux, plaie non protégée, porteur asymptomatique, tenue sale.</td></tr>
+              <tr><td>Matériel</td><td>Planches à découper, couteaux, trancheuses, hachoirs ou sondes mal nettoyés ou endommagés.</td></tr>
+              <tr><td>Milieu</td><td>Locaux, condensation, eau non conforme, nuisibles (rongeurs, insectes), gestion des déchets.</td></tr>
+              <tr><td>Méthode</td><td>Croisements de flux propre/sale, attentes prolongées à température ambiante, refroidissement trop lent.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">Le saviez-vous ?</div>
+        <p style="font-size:0.93rem;">Un aliment contaminé par des bactéries pathogènes conserve le plus souvent un aspect, une odeur et un goût parfaitement normaux. Le nez ou l'œil du chef ne suffisent jamais à garantir la sécurité d'un plat.</p>
+      </div>
+
+      <div class="card">
+        <h3>À vous de jouer : quel M est en cause ?</h3>
+        <ul class="clean-list">
+          <li>1. Le commis revient des toilettes sans se laver les mains.</li>
+          <li>2. La planche du poulet cru sert ensuite à couper la salade.</li>
+          <li>3. Des déjections de souris sont repérées près de la réserve.</li>
+          <li>4. Les légumes arrivent couverts de terre en cuisine.</li>
+          <li>5. On décartonne les livraisons directement sur le plan de dressage.</li>
+        </ul>
+        <details class="solution-box">
+          <summary>Vérifier vos réponses</summary>
+          <div class="sol-content">
+            <strong>1. Main-d'œuvre</strong> · <strong>2. Matériel</strong> · <strong>3. Milieu</strong> · <strong>4. Matière</strong> · <strong>5. Méthode</strong>.
+          </div>
+        </details>
+      </div>
+
+      <div class="callout green">
+        <div class="callout-title">Mission 1 accomplie</div>
+        <div class="checklist">
+          <label><input type="checkbox" /> Je sais expliquer la différence entre danger et risque sanitaire.</label>
+          <label><input type="checkbox" /> Je sais citer les 5 M avec un exemple concret chacun.</label>
+          <label><input type="checkbox" /> Je sais définir une TIAC et expliquer pourquoi elle se déclare.</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MISSION 2 ==================== -->
+    <section id="mission2" class="chapter-panel">
+      <div class="mission-header">
+        <div class="mission-tag">Jour 1 · Mission 2 · Séquence 2 (2 h 00)</div>
+        <h2>Démasquer les dangers alimentaires</h2>
+        <div class="mission-obj">Objectif : reconnaître les 4 familles de dangers (biologiques, chimiques, physiques, allergènes) et maîtriser les facteurs de croissance.</div>
+      </div>
+
+      <div class="card">
+        <h3>Les 4 familles de micro-organismes &amp; facteurs de multiplication</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th style="width:24%;">Famille</th><th>Carte d'identité</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Bactéries</td><td>Une seule cellule ; se multiplient dans l'aliment ; certaines produisent des toxines résistantes à la chaleur.</td></tr>
+              <tr><td>Virus</td><td>Beaucoup plus petits ; ne se multiplient pas dans l'aliment ; transmis par l'homme, l'eau ou les coquillages.</td></tr>
+              <tr><td>Parasites</td><td>Vers ou organismes microscopiques (Anisakis, Toxoplasma, Taenia, Trichine) ; viandes, poissons, végétaux souillés.</td></tr>
+              <tr><td>Champignons</td><td>Moisissures et levures ; altèrent les aliments ; certaines moisissures produisent des mycotoxines.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:10px; font-size:0.93rem;"><strong>Les 5 facteurs de multiplication bactérienne :</strong> Température, Temps, Humidité (Aw), Acidité (pH) et Oxygène.</p>
+      </div>
+
+      <div class="card">
+        <h3>La zone de danger thermique (repère pédagogique de vigilance)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th style="width:30%;">Température</th><th>Ce qui se passe</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Cuisson à cœur</td><td>Destruction de nombreux microbes, mais pas des spores ni de certaines toxines.</td></tr>
+              <tr><td>≥ +63 °C</td><td>Maintien au chaud : multiplication bactérienne stoppée.</td></tr>
+              <tr><td>+3 °C à +63 °C</td><td><strong>Zone de vigilance :</strong> multiplication rapide (optimale vers +30 à +40 °C). Repère pédagogique et non limite légale unique.</td></tr>
+              <tr><td>0 °C à +3 / +4 °C</td><td>Froid positif : multiplication ralentie, pas stoppée (ex. <em>Listeria</em>).</td></tr>
+              <tr><td>≤ -18 °C</td><td>Surgélation : multiplication arrêtée, mais microbes toujours vivants.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Les principaux agents pathogènes à connaître</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Germe</th><th>Où il se cache</th><th>Comment le contrer</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Salmonella</td><td>Œufs crus, volailles, viandes, lait cru.</td><td>Cuisson à cœur, froid, ovoproduits pasteurisés sans cuisson.</td></tr>
+              <tr><td>Listeria monocytogenes</td><td>Fromages au lait cru, charcuterie, poisson fumé.</td><td>Respect des DLC, enceintes froides propres, séparation cru/prêt.</td></tr>
+              <tr><td>Staphylococcus aureus</td><td>Mains, nez, gorge, plaies ; plats très manipulés.</td><td>Lavage des mains, pansement étanche coloré + gant, froid.</td></tr>
+              <tr><td>E. coli STEC</td><td>Viande hachée peu cuite, lait cru, végétaux souillés.</td><td>Cuisson à cœur des viandes hachées, lavage des végétaux.</td></tr>
+              <tr><td>Norovirus</td><td>Coquillages crus, fruits rouges, personnel malade.</td><td>Éviction du personnel malade, lavage rigoureux des mains.</td></tr>
+              <tr><td>Clostridium perfringens</td><td>Plats en sauce refroidis trop lentement (spores).</td><td>Refroidissement rapide (+63 → +10 °C en &lt; 2 h).</td></tr>
+              <tr><td>Bacillus cereus</td><td>Riz, pâtes, légumes cuits laissés à température ambiante.</td><td>Refroidissement rapide, stockage ≤ +3 °C ou maintien ≥ +63 °C.</td></tr>
+              <tr><td>Anisakis (parasite)</td><td>Poissons de mer sauvages servis crus ou marinés.</td><td>Congélation à -20 °C pendant ≥ 24 h ou cuisson à cœur.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Dangers chimiques, physiques et les 14 allergènes majeurs</h3>
+        <ul class="clean-list">
+          <li><strong>Dangers chimiques :</strong> résidus de détergents/désinfectants, produits anti-nuisibles, huiles de friture dégradées (&gt; 25 % composés polaires), migration de matériaux inadaptés.</li>
+          <li><strong>Dangers physiques :</strong> verre, métal, plastique dur, bois, agrafes, bijoux, morceaux d'emballage.</li>
+          <li><strong>Les 14 allergènes à déclaration obligatoire (Règlement UE n° 1169/2011) :</strong> 1. Céréales contenant du gluten · 2. Crustacés · 3. Œufs · 4. Poissons · 5. Arachides · 6. Soja · 7. Lait · 8. Fruits à coque · 9. Céleri · 10. Moutarde · 11. Graines de sésame · 12. Sulfites (&gt; 10 mg/kg ou L) · 13. Lupin · 14. Mollusques.</li>
+          <li><strong>Vos obligations :</strong> recenser les allergènes de chaque recette, informer par écrit le consommateur, prévenir les contaminations croisées et mettre à jour à chaque modification.</li>
+        </ul>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">Le saviez-vous ?</div>
+        <p style="font-size:0.93rem;">Dans de bonnes conditions, une bactérie se divise toutes les 20 minutes : en 7 heures, une seule bactérie en donne plus de <strong>2 millions</strong>.</p>
+      </div>
+
+      <div class="card">
+        <h3>À vous de jouer : chasse aux allergènes sur un menu</h3>
+        <p style="font-size:0.93rem; margin-bottom:8px;">Identifiez les allergènes majeurs présents dans ce menu du jour :</p>
+        <ul class="clean-list">
+          <li><strong>Entrée :</strong> Salade César (romaine, poulet, croûtons, parmesan, sauce anchois, jaune d'œuf et moutarde).</li>
+          <li><strong>Plat :</strong> Filet de cabillaud au beurre blanc (beurre, vin blanc, riz basmati).</li>
+          <li><strong>Dessert :</strong> Tarte au citron meringuée (pâte sablée, crème au citron, meringue).</li>
+        </ul>
+        <details class="solution-box">
+          <summary>Voir le corrigé des allergènes</summary>
+          <div class="sol-content">
+            <strong>Salade César :</strong> Gluten (croûtons), Lait (parmesan), Poissons (anchois), Œufs, Moutarde.<br />
+            <strong>Cabillaud beurre blanc :</strong> Poissons, Lait (beurre), Sulfites (vin blanc).<br />
+            <strong>Tarte au citron meringuée :</strong> Gluten (farine), Œufs, Lait (beurre).
+          </div>
+        </details>
+      </div>
+
+      <div class="callout green">
+        <div class="callout-title">Mission 2 accomplie</div>
+        <div class="checklist">
+          <label><input type="checkbox" /> Je connais les 4 familles de dangers microbiens et les 5 facteurs de croissance.</label>
+          <label><input type="checkbox" /> Je sais pourquoi la zone +3 °C / +63 °C est une zone de vigilance.</label>
+          <label><input type="checkbox" /> Je sais identifier et déclarer par écrit les 14 allergènes majeurs.</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MISSION 3 ==================== -->
+    <section id="mission3" class="chapter-panel">
+      <div class="mission-header">
+        <div class="mission-tag">Jour 1 · Mission 3 · Séquence 3 (1 h 30)</div>
+        <h2>Maîtriser le froid, le chaud et la propreté</h2>
+        <div class="mission-obj">Objectif : appliquer les températures réglementaires, organiser la marche en avant et nettoyer-désinfecter efficacement.</div>
+      </div>
+
+      <div class="card">
+        <h3>Le thermomètre de l'hygiène (Arrêté du 21 décembre 2009 &amp; GBPH)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th style="width:45%;">Denrée ou opération</th><th>Température réglementaire / seuil</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Produits surgelés et glaces</td><td>-18 °C ou plus froid</td></tr>
+              <tr><td>Poissons frais et crustacés crus</td><td>0 °C à +2 °C (sur glace fondante)</td></tr>
+              <tr><td>Viandes hachées</td><td>+2 °C maximum</td></tr>
+              <tr><td>Préparations culinaires élaborées à l'avance (PCEA)</td><td>+3 °C maximum</td></tr>
+              <tr><td>Denrées très périssables, volailles, charcuteries, lait cru</td><td>+4 °C maximum</td></tr>
+              <tr><td>Maintien au chaud</td><td>≥ +63 °C minimum à cœur</td></tr>
+              <tr><td>Refroidissement rapide</td><td>De +63 °C à +10 °C en moins de 2 heures</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="clean-list" style="margin-top:10px;">
+          <li><strong>Règle générale :</strong> la température indiquée par le fabricant compte aussi — c'est toujours la plus exigeante qui s'applique.</li>
+          <li><strong>Congélation en cuisine :</strong> uniquement sur matières premières fraîches et saines dans le 1<sup>er</sup> tiers de leur durée de vie (ou le jour de fabrication), en cellule adaptée et avec étiquetage de la date.</li>
+          <li><strong>Décongélation :</strong> en enceinte réfrigérée (entre 0 °C et +4 °C), en cuisson directe ou au micro-ondes pour usage immédiat. Jamais à température ambiante et interdiction de recongeler un produit décongelé.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>La marche en avant dans l'espace et dans le temps</h3>
+        <div class="flow-diagram">
+          <div class="flow-zone sale">
+            <div class="flow-zone-title">Secteur Sale (Plonge, déchets et cartons en circuit séparé)</div>
+            <div class="flow-steps">
+              <div class="flow-box"><strong>1. Réception</strong><span>Contrôle à la sonde &amp; dates</span></div>
+              <div class="flow-box"><strong>2. Décartonnage</strong><span>Hors de la chambre froide</span></div>
+              <div class="flow-box"><strong>3. Légumerie</strong><span>Épluchage, lavage des végétaux</span></div>
+            </div>
+          </div>
+          <div class="flow-zone propre">
+            <div class="flow-zone-title">Secteur Propre (Progression sans retour ni croisement)</div>
+            <div class="flow-steps">
+              <div class="flow-box"><strong>4. Préparation</strong><span>Cru et cuit séparés (code couleur)</span></div>
+              <div class="flow-box"><strong>5. Cuisson</strong><span>À cœur, contrôlée à la sonde</span></div>
+              <div class="flow-box"><strong>6. Dressage &amp; Service</strong><span>Maintien chaud ≥ +63 °C / froid ≤ +3 °C</span></div>
+            </div>
+          </div>
+        </div>
+        <p style="font-size:0.92rem; margin-top:8px;"><strong>Dans le temps (petite cuisine) :</strong> opérations sales d'abord → nettoyage-désinfection complet → opérations propres.</p>
+      </div>
+
+      <div class="card">
+        <h3>Nettoyer, puis désinfecter : cercle de Sinner &amp; protocole en 6 étapes</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th style="width:28%;">Ingrédient (Sinner)</th><th>Le bon réflexe en cuisine</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Action chimique</td><td>Produit apte au contact alimentaire (désinfectant homologué), dilution exacte.</td></tr>
+              <tr><td>Action mécanique</td><td>Frotter, brosser, racler avec du matériel synthétique propre (pas de bois ni d'éponge).</td></tr>
+              <tr><td>Température</td><td>Respecter la température d'utilisation prescrite par le fabricant.</td></tr>
+              <tr><td>Temps d'action</td><td>Laisser agir le temps de contact indiqué avant de rincer.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.93rem; margin-top:10px;">
+          <strong>Protocole complet en 6 étapes :</strong> 1. Prélavage · 2. Lavage (détergent) · 3. Rinçage · 4. Désinfection (désinfectant + temps de contact) · 5. Rinçage final (selon produit) · 6. Séchage (air libre ou papier à usage unique).<br />
+          <strong>Plan de Nettoyage et Désinfection (PND) :</strong> précise pour chaque zone <em>quoi, qui, quand, comment, quel produit, quelle dose et quelle fréquence</em>.
+        </p>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">Le saviez-vous ?</div>
+        <p style="font-size:0.93rem;">Désinfecter une surface encore grasse ne sert presque à rien : les souillures protègent les microbes et neutralisent l'action du désinfectant. On nettoie toujours avant de désinfecter.</p>
+      </div>
+
+      <div class="card">
+        <h3>À vous de jouer : vrai ou faux ?</h3>
+        <ul class="clean-list">
+          <li>1. Je peux refroidir une blanquette chaude directement dans le réfrigérateur de stockage.</li>
+          <li>2. Un plat maintenu au chaud doit rester à +63 °C minimum.</li>
+          <li>3. Le froid du réfrigérateur tue les bactéries.</li>
+          <li>4. Si je rince le désinfectant tout de suite, il a quand même agi.</li>
+          <li>5. Dans une petite cuisine, on peut séparer le sale et le propre dans le temps.</li>
+        </ul>
+        <details class="solution-box">
+          <summary>Voir les réponses</summary>
+          <div class="sol-content">
+            <strong>1. Faux</strong> (en cellule de refroidissement rapide) · <strong>2. Vrai</strong> · <strong>3. Faux</strong> (il ralentit seulement leur multiplication) · <strong>4. Faux</strong> (le temps de contact est indispensable) · <strong>5. Vrai</strong> (après nettoyage-désinfection complet).
+          </div>
+        </details>
+      </div>
+
+      <div class="callout green">
+        <div class="callout-title">Mission 3 accomplie</div>
+        <div class="checklist">
+          <label><input type="checkbox" /> Je connais les températures réglementaires de mon établissement.</label>
+          <label><input type="checkbox" /> Je sais appliquer la marche en avant dans l'espace ou dans le temps.</label>
+          <label><input type="checkbox" /> Je maîtrise le cercle de Sinner et le protocole en 6 étapes.</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MISSION 4 ==================== -->
+    <section id="mission4" class="chapter-panel">
+      <div class="mission-header">
+        <div class="mission-tag">Jour 1 · Mission 4 · Séquence 4 · Atelier pratique n° 1 (2 h 00)</div>
+        <h2>Les bons gestes au quotidien</h2>
+        <div class="mission-obj">Objectif : réaliser le lavage des mains en 7 étapes, contrôler une livraison et organiser le stockage froid.</div>
+      </div>
+
+      <div class="card">
+        <h3>Tenue professionnelle &amp; lavage des mains en 7 étapes</h3>
+        <ul class="clean-list">
+          <li><strong>Tenue du pro :</strong> propre et réservée au travail · cheveux entièrement couverts (charlotte/calot) · chaussures dédiées · zéro bijou · ongles courts sans vernis ni faux ongles · téléphone hors de la cuisine.</li>
+          <li><strong>Les 7 étapes du lavage des mains (40 à 60 s) :</strong> 1. Mouiller mains et poignets · 2. Savon liquide · 3. Paume contre paume puis dos des mains · 4. Entre les doigts et autour des pouces · 5. Bout des doigts et ongles · 6. Rincer abondamment · 7. Sécher avec essuie-mains à usage unique, fermer le robinet avec et jeter dans une poubelle à pédale.</li>
+          <li><strong>Coupure ou maladie :</strong> pansement étanche coloré (bleu détectable) + gant obligatoire sur toute plaie. Signaler diarrhée, vomissements, fièvre ou infection cutanée/ORL avant de toucher aux denrées. Les gants ne remplacent jamais le lavage des mains.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Contrôle à réception : Accepter, Isoler ou Refuser</h3>
+        <p style="font-size:0.93rem; margin-bottom:10px;">Contrôler : bon de livraison, propreté du camion, température à la sonde désinfectée, intégrité des emballages, étiquetage, numéro de lot et dates (DLC / DDM).</p>
+        <div class="flow-steps">
+          <div class="flow-box" style="border-top:4px solid #16a34a; background:#f0fdf4;">
+            <strong style="color:#15803d;">ACCEPTER (Conforme)</strong>
+            <span>Ranger immédiatement au froid : surgelés d'abord, puis réfrigérés.</span>
+          </div>
+          <div class="flow-box" style="border-top:4px solid #d97706; background:#fffbeb;">
+            <strong style="color:#b45309;">ISOLER (Doute)</strong>
+            <span>Mettre à part avec étiquette d'attente et contacter le fournisseur.</span>
+          </div>
+          <div class="flow-box" style="border-top:4px solid #dc2626; background:#fef2f2;">
+            <strong style="color:#b91c1c;">REFUSER (Non conforme)</strong>
+            <span>Motiver le refus et le consigner par écrit sur le bon de livraison.</span>
+          </div>
+        </div>
+        <p style="font-size:0.92rem; margin-top:10px;"><strong>DLC vs DDM :</strong> la <strong>DLC</strong> (« À consommer jusqu'au… ») est une limite impérative de sécurité sanitaire. La <strong>DDM</strong> (« À consommer de préférence avant… ») est une date indicative de qualité.</p>
+      </div>
+
+      <div class="card">
+        <h3>Rangement au froid (FIFO / FEFO) &amp; produits d'entretien</h3>
+        <ul class="clean-list">
+          <li><strong>Stockage froid :</strong> décartonner hors de la chambre froide · ne rien poser au sol · séparer cru et prêt à consommer (prêt à consommer en haut, cru protégé en bas) · tout couvrir/filmer · ne pas surcharger pour laisser circuler l'air.</li>
+          <li><strong>FIFO / PEPS :</strong> Premier entré, premier sorti. <strong>FEFO :</strong> Premier expiré, premier sorti (la date limite la plus proche prime toujours).</li>
+          <li><strong>Produits d'entretien :</strong> lire l'étiquette et la FDS (dose, temps de contact, EPI), conserver dans l'emballage d'origine dans un local fermé à part, <strong>ne jamais mélanger</strong> (eau de Javel + acide = dégagement de chlore gazeux toxique).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>À vous de jouer : le livreur est à quai !</h3>
+        <ul class="clean-list">
+          <li>1. Des steaks hachés livrés à +7 °C.</li>
+          <li>2. Des poulets à +3 °C, emballages intacts, étiquettes complètes.</li>
+          <li>3. Des surgelés couverts de givre avec emballages ramollis.</li>
+          <li>4. Un fromage à +3 °C dont l'étiquette est illisible.</li>
+          <li>5. Une crème fraîche dont la DLC est dépassée d'un jour.</li>
+        </ul>
+        <details class="solution-box">
+          <summary>Voir les décisions à prendre</summary>
+          <div class="sol-content">
+            <strong>1. Refuser</strong> (+2 °C max) · <strong>2. Accepter</strong> (+4 °C max respecté) · <strong>3. Refuser</strong> (décongélation partielle) · <strong>4. Isoler</strong> et appeler le fournisseur · <strong>5. Refuser</strong> (DLC dépassée). Toujours noter le motif sur le bon de livraison.
+          </div>
+        </details>
+      </div>
+
+      <div class="callout green">
+        <div class="callout-title">Mission 4 accomplie</div>
+        <div class="checklist">
+          <label><input type="checkbox" /> Je réalise le lavage des mains en 7 étapes.</label>
+          <label><input type="checkbox" /> Je sais contrôler une livraison et tracer un refus.</label>
+          <label><input type="checkbox" /> Je ne confonds plus DLC et DDM, ni FIFO et FEFO.</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MISSION 5 ==================== -->
+    <section id="mission5" class="chapter-panel">
+      <div class="mission-header">
+        <div class="mission-tag">Jour 2 · Mission 5 · Séquence 5 (2 h 00)</div>
+        <h2>Prêt pour le contrôle officiel</h2>
+        <div class="mission-obj">Objectif : connaître le Paquet Hygiène, le déroulement d'une inspection et le dispositif Alim'confiance.</div>
+      </div>
+
+      <div class="card">
+        <h3>Les textes réglementaires clés (Obligation de résultat)</h3>
+        <p style="font-size:0.92rem; margin-bottom:10px;">L'exploitant est le premier responsable de la sécurité des aliments qu'il sert : il choisit ses moyens (notamment via le GBPH), mais doit prouver qu'il maîtrise.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th style="width:36%;">Texte</th><th>Ce qu'il impose en bref</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Règlement (CE) n° 178/2002</td><td>Responsabilité des exploitants, traçabilité amont/aval, retrait et rappel.</td></tr>
+              <tr><td>Règlement (CE) n° 852/2004</td><td>Hygiène pour tous : BPH (Annexe II), démarche HACCP, formation, déclaration.</td></tr>
+              <tr><td>Règlement (CE) n° 853/2004</td><td>Règles spécifiques des denrées d'origine animale (agrément / dérogation).</td></tr>
+              <tr><td>Règlement (UE) 2017/625</td><td>Organisation des contrôles officiels par les autorités et délégataires.</td></tr>
+              <tr><td>Arrêté du 21 décembre 2009</td><td>Températures réglementaires de conservation et conditions de dérogation.</td></tr>
+              <tr><td>Décret n° 2015-447</td><td>Information écrite du consommateur sur les 14 allergènes.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.9rem; margin-top:8px;"><strong>Démarches :</strong> Déclaration d'activité obligatoire avant ouverture (<strong>Cerfa n° 13984</strong>). Cession limitée à d'autres commerces de détail : dérogation à l'agrément (<strong>Cerfa n° 13982</strong>).</p>
+      </div>
+
+      <div class="card">
+        <h3>Inspection officielle &amp; niveaux Alim'confiance</h3>
+        <ul class="clean-list">
+          <li><strong>Qui contrôle ?</strong> Les inspecteurs de la <strong>DDPP / DDETSPP</strong> ainsi que les <strong>organismes délégataires accrédités par l'État</strong> (mandatés par la DGAL/DDPP). Les contrôles sont le plus souvent inopinés.</li>
+          <li><strong>Suites graduées :</strong> Avertissement → Mise en demeure (délai pour corriger) → Fermeture administrative totale ou partielle (danger grave) et/ou procès-verbal au Procureur.</li>
+        </ul>
+        <div class="table-wrap" style="margin-top:10px;">
+          <table>
+            <thead>
+              <tr><th style="width:36%;">Niveau Alim'confiance (public 1 an)</th><th>Signification</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Très satisfaisant</td><td>Aucune non-conformité, ou uniquement des non-conformités mineures.</td></tr>
+              <tr><td>Satisfaisant</td><td>Non-conformités mineures à corriger sans mesure de police administrative.</td></tr>
+              <tr><td>À améliorer</td><td>Mise en demeure de corriger dans un délai fixé.</td></tr>
+              <tr><td>À corriger de manière urgente</td><td>Danger pour la santé : fermeture, retrait ou suspension d'activité.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>À vous de jouer : mon restaurant est-il prêt ?</h3>
+        <p style="font-size:0.9rem; margin-bottom:8px;">Cochez ce qui est en place dans votre établissement (chaque case vide devient une action prioritaire) :</p>
+        <div class="checklist">
+          <label><input type="checkbox" /> Déclaration d'activité (Cerfa n° 13984)</label>
+          <label><input type="checkbox" /> Attestation de formation en hygiène alimentaire (14 h) ou justificatif de dispense</label>
+          <label><input type="checkbox" /> Plan de Maîtrise Sanitaire (PMS) formalisé</label>
+          <label><input type="checkbox" /> Relevés de températures des enceintes froides</label>
+          <label><input type="checkbox" /> Fiches de refroidissement rapide et de suivi des huiles</label>
+          <label><input type="checkbox" /> Plan de Nettoyage et Désinfection (PND) et sa traçabilité</label>
+          <label><input type="checkbox" /> Étiquettes sanitaires découpées et bons de livraison archivés</label>
+          <label><input type="checkbox" /> Information écrite sur les 14 allergènes</label>
+          <label><input type="checkbox" /> Rapports de lutte contre les nuisibles</label>
+          <label><input type="checkbox" /> Fiches de non-conformité</label>
+        </div>
+      </div>
+
+      <div class="callout green">
+        <div class="callout-title">Mission 5 accomplie</div>
+        <div class="checklist">
+          <label><input type="checkbox" /> Je sais qui contrôle (DDPP/DDETSPP et délégataires) et comment se déroule une visite.</label>
+          <label><input type="checkbox" /> Je connais les 4 niveaux Alim'confiance et les documents à présenter.</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MISSION 6 ==================== -->
+    <section id="mission6" class="chapter-panel">
+      <div class="mission-header">
+        <div class="mission-tag">Jour 2 · Mission 6 · Séquence 6 (2 h 00)</div>
+        <h2>Construire son PMS avec la méthode HACCP</h2>
+        <div class="mission-obj">Objectif : structurer les 4 piliers du Plan de Maîtrise Sanitaire et appliquer les 7 principes HACCP.</div>
+      </div>
+
+      <div class="card">
+        <h3>L'architecture du Plan de Maîtrise Sanitaire (PMS)</h3>
+        <div class="flow-steps" style="margin-bottom:10px;">
+          <div class="flow-box" style="border-top:4px solid var(--navy);">
+            <strong>1. Bonnes Pratiques (BPH)</strong>
+            <span>Prérequis : personnel, locaux, nettoyage, froid/chaud, nuisibles.</span>
+          </div>
+          <div class="flow-box" style="border-top:4px solid var(--teal);">
+            <strong>2. Plan HACCP</strong>
+            <span>Analyse des dangers, CCP, limites critiques, surveillance.</span>
+          </div>
+          <div class="flow-box" style="border-top:4px solid #d97706;">
+            <strong>3. Traçabilité</strong>
+            <span>Fournisseurs, lots, dates, étiquetage secondaire, retrait/rappel.</span>
+          </div>
+          <div class="flow-box" style="border-top:4px solid #15803d;">
+            <strong>4. Non-conformités</strong>
+            <span>Détection, action immédiate, cause, action corrective durable.</span>
+          </div>
+        </div>
+        <p style="font-size:0.9rem;"><strong>Socle :</strong> documents, procédures et enregistrements proportionnés à l'activité, appuyés sur le <strong>GBPH Restaurateur</strong>.</p>
+      </div>
+
+      <div class="card">
+        <h3>Les 7 principes HACCP (Mémo : « Allez Donc Faire Six Crêpes Vite, Demain ! »)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th style="width:8%;">N°</th><th style="width:32%;">Principe</th><th>En pratique</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>Analyser les dangers</td><td>À chaque étape, qu'est-ce qui peut mal tourner (biologique, chimique, physique, allergène) ?</td></tr>
+              <tr><td>2</td><td>Déterminer les CCP</td><td>Où la maîtrise mesurable est-elle indispensable (cuisson, refroidissement, maintien au chaud) ?</td></tr>
+              <tr><td>3</td><td>Fixer les limites critiques</td><td>Quel seuil chiffré ne pas dépasser (ex. ≥ +63 °C, refroidissement &lt; 2 h) ?</td></tr>
+              <tr><td>4</td><td>Surveiller</td><td>Qui mesure, avec quel outil (sonde), à quelle fréquence ?</td></tr>
+              <tr><td>5</td><td>Corriger</td><td>Que faire immédiatement sur le produit et le procédé si ça dérape ?</td></tr>
+              <tr><td>6</td><td>Vérifier</td><td>Contrôler l'efficacité (étalonnage sondes, audits internes, analyses).</td></tr>
+              <tr><td>7</td><td>Documenter</td><td>Archiver procédures et preuves écrites d'autocontrôle.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.9rem; margin-top:8px;"><strong>Huiles de friture :</strong> test régulier (&lt; <strong>25 % de composés polaires</strong>), filtration, renouvellement et collecte tracée par un prestataire agréé (jamais dans l'évier).</p>
+      </div>
+
+      <div class="card">
+        <h3>À vous de jouer : complétez le tableau de maîtrise des CCP</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Étape critique (CCP)</th><th>Limite critique</th><th>Surveillance</th><th>Action si dérive</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Refroidissement rapide</td><td><em>À compléter…</em></td><td>Heure et T° début / fin</td><td><em>À compléter…</em></td></tr>
+              <tr><td>Maintien au chaud</td><td><em>À compléter…</em></td><td>Sonde à chaque service</td><td><em>À compléter…</em></td></tr>
+              <tr><td>Stockage préparations</td><td><em>À compléter…</em></td><td>Relevé quotidien enceinte</td><td><em>À compléter…</em></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <details class="solution-box">
+          <summary>Voir le tableau complété</summary>
+          <div class="sol-content">
+            <strong>Refroidissement rapide :</strong> +63 °C → +10 °C en moins de 2 h · Action = écarter/détruire le lot selon procédure et rechercher la cause.<br />
+            <strong>Maintien au chaud :</strong> ≥ +63 °C à cœur · Action = remonter rapidement en température (&lt; 1 h) ou écarter le produit.<br />
+            <strong>Stockage des préparations :</strong> ≤ +3 °C · Action = transférer les denrées, évaluer leur état et faire réparer l'enceinte.
+          </div>
+        </details>
+      </div>
+
+      <div class="callout green">
+        <div class="callout-title">Mission 6 accomplie</div>
+        <div class="checklist">
+          <label><input type="checkbox" /> Je sais citer les 4 piliers du PMS et le rôle du GBPH.</label>
+          <label><input type="checkbox" /> Je connais les 7 principes HACCP dans l'ordre.</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MISSION 7 ==================== -->
+    <section id="mission7" class="chapter-panel">
+      <div class="mission-header">
+        <div class="mission-tag">Jour 2 · Mission 7 · Séquence 7 · Atelier pratique n° 2 (2 h 00)</div>
+        <h2>Gérer l'imprévu : autocontrôles, traçabilité et alerte</h2>
+        <div class="mission-obj">Objectif : tenir ses enregistrements, réaliser l'étiquetage secondaire et réagir face à une panne ou un rappel.</div>
+      </div>
+
+      <div class="card">
+        <h3>Les enregistrements obligatoires &amp; l'étiquetage secondaire</h3>
+        <p style="font-size:0.92rem; margin-bottom:10px;"><strong>Règle d'or :</strong> « Ce qui n'est pas écrit n'existe pas pour l'inspecteur. » Toute valeur hors limite déclenche une action corrective consignée.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Fiche d'enregistrement</th><th>Ce que l'on note</th><th>Limite / critère</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Températures des enceintes</td><td>Date, enceinte, relevé matin et soir, visa, action corrective.</td><td>+2 °C / +3 °C / +4 °C / -18 °C selon denrée.</td></tr>
+              <tr><td>Refroidissement rapide</td><td>Produit, heure et T° au début et à la fin, visa.</td><td>+63 °C → +10 °C en moins de 2 h.</td></tr>
+              <tr><td>Huiles de friture</td><td>Date, friteuse, résultat du test, filtration / changement.</td><td>Composés polaires &lt; 25 %.</td></tr>
+              <tr><td>Plan de nettoyage (PND)</td><td>Zone, date, opérateur, visa.</td><td>Selon fréquence du PND.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout blue" style="margin-top:12px; margin-bottom:0;">
+          <div class="callout-title">Modèle d'étiquette secondaire (sur tout produit ouvert ou fait maison)</div>
+          <p style="font-size:0.9rem;">
+            <strong>Produit :</strong> Sauce tomate maison &nbsp;|&nbsp; <strong>Fabriquée / ouverte le :</strong> 09/12 à 10 h 30 &nbsp;|&nbsp; <strong>DLC interne :</strong> 12/12 &nbsp;|&nbsp; <strong>Lot / origine :</strong> Tomates lot L2311-08 &nbsp;|&nbsp; <strong>Opérateur :</strong> AB <em>(à coller sur le contenant, jamais sur le couvercle seul)</em>.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Conduite à tenir en cas de rappel produit (RappelConso)</h3>
+        <ul class="clean-list">
+          <li><strong>1. Vérifier :</strong> consulter <em>rappel.conso.gouv.fr</em> et contrôler immédiatement si le lot est en stock ou déjà utilisé.</li>
+          <li><strong>2. Isoler :</strong> mettre les produits concernés à part, arrêter leur utilisation et afficher « NE PAS UTILISER ».</li>
+          <li><strong>3. Préserver :</strong> conserver étiquettes et bons de livraison pour la traçabilité.</li>
+          <li><strong>4. Informer et tracer :</strong> prévenir le responsable d'établissement et rédiger une fiche de non-conformité.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>À vous de jouer : 7 h 15, l'armoire réfrigérée affiche +9 °C !</h3>
+        <p style="font-size:0.93rem; margin-bottom:8px;">Vous ouvrez la cuisine et l'armoire des préparations affiche +9 °C. Que faites-vous en premier ?</p>
+        <ul class="clean-list">
+          <li><strong>A.</strong> Je sers quand même, les sauces ont l'air bonnes.</li>
+          <li><strong>B.</strong> Je relève la température et l'heure, puis je transfère les denrées dans une autre enceinte froide en les isolant.</li>
+          <li><strong>C.</strong> J'éteins et je rallume l'armoire, on verra bien.</li>
+        </ul>
+        <details class="solution-box">
+          <summary>Voir la bonne réaction</summary>
+          <div class="sol-content">
+            <strong>Réponse B.</strong> Les 5 étapes : 1. Constater (T° et heure) · 2. Protéger (transférer et isoler) · 3. Évaluer (durée de panne, T° atteinte, sensibilité des produits) · 4. Décider (conserver, utiliser vite après cuisson ou détruire — dans le doute, on ne sert jamais) · 5. Réparer et remplir une fiche de non-conformité.
+          </div>
+        </details>
+      </div>
+
+      <div class="callout green">
+        <div class="callout-title">Mission 7 accomplie</div>
+        <div class="checklist">
+          <label><input type="checkbox" /> Je sais remplir les fiches d'autocontrôle et rédiger une étiquette secondaire.</label>
+          <label><input type="checkbox" /> Je sais réagir à une panne de froid ou à une alerte RappelConso.</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MÉMO DE POCHE ==================== -->
+    <section id="memo" class="chapter-panel">
+      <div class="mission-header">
+        <div class="mission-tag">Aide-mémoire opérationnel · À garder en cuisine</div>
+        <h2>Mon mémo de poche : 10 règles d'or &amp; chiffres clés</h2>
+        <div class="mission-obj">Tous les repères essentiels réunis sur une seule fiche de référence.</div>
+      </div>
+
+      <div class="card">
+        <h3>Les 10 règles d'or de l'hygiène en restauration</h3>
+        <ul class="clean-list">
+          <li><strong>1.</strong> Le danger est un agent ; le risque, sa probabilité et sa gravité.</li>
+          <li><strong>2.</strong> Un aliment contaminé peut sembler parfaitement sain.</li>
+          <li><strong>3.</strong> Le froid ralentit les microbes, il ne les détruit pas.</li>
+          <li><strong>4.</strong> Le lavage des mains en 7 étapes est la première barrière.</li>
+          <li><strong>5.</strong> Chaque livraison est contrôlée à la sonde ; tout refus est noté.</li>
+          <li><strong>6.</strong> Froid maîtrisé, chaud à ≥ +63 °C, refroidissement en moins de 2 h.</li>
+          <li><strong>7.</strong> Marche en avant : du sale vers le propre, jamais l'inverse.</li>
+          <li><strong>8.</strong> On nettoie toujours avant de désinfecter.</li>
+          <li><strong>9.</strong> Le PMS réunit bonnes pratiques, HACCP, traçabilité et non-conformités.</li>
+          <li><strong>10.</strong> Ce qui n'est pas écrit n'est pas prouvé.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Les chiffres clés à connaître par cœur</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th style="width:36%;">Chiffre</th><th>À quoi il sert</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>-18 °C (ou plus froid)</td><td>Produits surgelés et glaces.</td></tr>
+              <tr><td>-20 °C pendant ≥ 24 h</td><td>Congélation assainissante des poissons sauvages servis crus (Anisakis).</td></tr>
+              <tr><td>0 °C à +2 °C</td><td>Poissons frais et crustacés crus (sur glace fondante).</td></tr>
+              <tr><td>+2 °C maximum</td><td>Viandes hachées.</td></tr>
+              <tr><td>+3 °C maximum</td><td>Préparations culinaires élaborées à l'avance (PCEA).</td></tr>
+              <tr><td>+4 °C maximum</td><td>Denrées très périssables, volailles, charcuteries, produits laitiers frais.</td></tr>
+              <tr><td>≥ +63 °C</td><td>Maintien au chaud minimum jusqu'au service.</td></tr>
+              <tr><td>&lt; 2 heures</td><td>Refroidissement rapide de +63 °C à +10 °C à cœur.</td></tr>
+              <tr><td>&lt; 25 %</td><td>Taux maximum de composés polaires dans l'huile de friture.</td></tr>
+              <tr><td>14</td><td>Allergènes à déclaration obligatoire.</td></tr>
+              <tr><td>≥ 2 malades</td><td>Seuil de définition d'une TIAC liée à un même repas.</td></tr>
+              <tr><td>7</td><td>Étapes du lavage des mains et principes de la méthode HACCP.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== QUIZ & PLAN D'ACTION ==================== -->
+    <section id="quiz" class="chapter-panel">
+      <div class="mission-header">
+        <div class="mission-tag">Jour 2 · Séquence 8 (1 h 00) · Évaluation finale</div>
+        <h2>Le grand quiz final &amp; mon plan d'action</h2>
+        <div class="mission-obj">Cochez vos réponses aux 8 questions puis cliquez sur « Corriger mon quiz » pour obtenir votre score.</div>
+      </div>
+
+      <div class="card" id="quiz-container">
+        <h3>Le grand quiz final (8 questions)</h3>
+
+        <div class="quiz-item" data-answer="B">
+          <div class="quiz-q">1. Quelle est la température maximale d'une viande hachée ?</div>
+          <div class="quiz-options">
+            <label class="quiz-opt"><input type="radio" name="q1" value="A" /> A. +4 °C</label>
+            <label class="quiz-opt"><input type="radio" name="q1" value="B" /> B. +2 °C</label>
+            <label class="quiz-opt"><input type="radio" name="q1" value="C" /> C. +6 °C</label>
+            <label class="quiz-opt"><input type="radio" name="q1" value="D" /> D. +8 °C</label>
+          </div>
+        </div>
+
+        <div class="quiz-item" data-answer="C">
+          <div class="quiz-q">2. Un plat cuisiné doit passer de +63 °C à +10 °C en moins de…</div>
+          <div class="quiz-options">
+            <label class="quiz-opt"><input type="radio" name="q2" value="A" /> A. 30 minutes</label>
+            <label class="quiz-opt"><input type="radio" name="q2" value="B" /> B. 1 heure</label>
+            <label class="quiz-opt"><input type="radio" name="q2" value="C" /> C. 2 heures</label>
+            <label class="quiz-opt"><input type="radio" name="q2" value="D" /> D. 6 heures</label>
+          </div>
+        </div>
+
+        <div class="quiz-item" data-answer="B">
+          <div class="quiz-q">3. Quel germe se multiplie même au réfrigérateur ?</div>
+          <div class="quiz-options">
+            <label class="quiz-opt"><input type="radio" name="q3" value="A" /> A. Norovirus</label>
+            <label class="quiz-opt"><input type="radio" name="q3" value="B" /> B. Listeria monocytogenes</label>
+            <label class="quiz-opt"><input type="radio" name="q3" value="C" /> C. Anisakis</label>
+            <label class="quiz-opt"><input type="radio" name="q3" value="D" /> D. Toxoplasma</label>
+          </div>
+        </div>
+
+        <div class="quiz-item" data-answer="B">
+          <div class="quiz-q">4. La mention « À consommer de préférence avant… » désigne :</div>
+          <div class="quiz-options">
+            <label class="quiz-opt"><input type="radio" name="q4" value="A" /> A. Une DLC impérative</label>
+            <label class="quiz-opt"><input type="radio" name="q4" value="B" /> B. Une DDM, liée à la qualité</label>
+            <label class="quiz-opt"><input type="radio" name="q4" value="C" /> C. Une date de fabrication</label>
+            <label class="quiz-opt"><input type="radio" name="q4" value="D" /> D. Une date de congélation</label>
+          </div>
+        </div>
+
+        <div class="quiz-item" data-answer="B">
+          <div class="quiz-q">5. Une TIAC correspond à au moins…</div>
+          <div class="quiz-options">
+            <label class="quiz-opt"><input type="radio" name="q5" value="A" /> A. 1 malade</label>
+            <label class="quiz-opt"><input type="radio" name="q5" value="B" /> B. 2 malades</label>
+            <label class="quiz-opt"><input type="radio" name="q5" value="C" /> C. 5 malades</label>
+            <label class="quiz-opt"><input type="radio" name="q5" value="D" /> D. 10 malades</label>
+          </div>
+        </div>
+
+        <div class="quiz-item" data-answer="C">
+          <div class="quiz-q">6. Un produit décongelé jamais ouvert peut-il être recongelé ?</div>
+          <div class="quiz-options">
+            <label class="quiz-opt"><input type="radio" name="q6" value="A" /> A. Oui</label>
+            <label class="quiz-opt"><input type="radio" name="q6" value="B" /> B. Oui, sous 24 h</label>
+            <label class="quiz-opt"><input type="radio" name="q6" value="C" /> C. Non, jamais</label>
+            <label class="quiz-opt"><input type="radio" name="q6" value="D" /> D. Oui, s'il est ré-étiqueté</label>
+          </div>
+        </div>
+
+        <div class="quiz-item" data-answer="B">
+          <div class="quiz-q">7. Lequel de ces documents fait partie du PMS ?</div>
+          <div class="quiz-options">
+            <label class="quiz-opt"><input type="radio" name="q7" value="A" /> A. Le registre du personnel</label>
+            <label class="quiz-opt"><input type="radio" name="q7" value="B" /> B. Le plan de nettoyage-désinfection</label>
+            <label class="quiz-opt"><input type="radio" name="q7" value="C" /> C. Le bail commercial</label>
+            <label class="quiz-opt"><input type="radio" name="q7" value="D" /> D. La carte des vins</label>
+          </div>
+        </div>
+
+        <div class="quiz-item" data-answer="B">
+          <div class="quiz-q">8. Un lot en stock fait l'objet d'un rappel RappelConso. Premier réflexe ?</div>
+          <div class="quiz-options">
+            <label class="quiz-opt"><input type="radio" name="q8" value="A" /> A. L'utiliser vite</label>
+            <label class="quiz-opt"><input type="radio" name="q8" value="B" /> B. L'isoler et arrêter son utilisation</label>
+            <label class="quiz-opt"><input type="radio" name="q8" value="C" /> C. Le congeler</label>
+            <label class="quiz-opt"><input type="radio" name="q8" value="D" /> D. Attendre le fournisseur</label>
+          </div>
+        </div>
+
+        <button class="btn-primary" type="button" onclick="gradeQuiz()">Corriger mon quiz</button>
+        <div id="quiz-result" class="callout amber" style="display:none; margin-top:12px;"></div>
+      </div>
+
+      <div class="card">
+        <h3>Mon plan d'action immédiat dans mon établissement</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Risque dans mon établissement</th>
+                <th>Ma mesure de maîtrise</th>
+                <th>Ma preuve écrite</th>
+                <th>Qui ?</th>
+                <th>Quand ?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Ex. : Sauces refroidies à température ambiante</td>
+                <td>Cellule de refroidissement, bacs peu profonds</td>
+                <td>Fiche de refroidissement rapide</td>
+                <td>Chef</td>
+                <td>Dès lundi</td>
+              </tr>
+              <tr><td contenteditable="true">1. </td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+              <tr><td contenteditable="true">2. </td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+              <tr><td contenteditable="true">3. </td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Barre de navigation séquentielle Précédent / Suivant -->
+    <div class="chapter-footer-nav">
+      <button class="nav-step-btn" id="btn-prev" onclick="stepChapter(-1)">← Chapitre précédent</button>
+      <span id="step-indicator" style="font-size:0.85rem; color:var(--muted); font-weight:600;">1 / 10</span>
+      <button class="nav-step-btn next" id="btn-next" onclick="stepChapter(1)">Chapitre suivant →</button>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <strong>BA FORMATION</strong> · 4, rue du Pont Ancien – 78300 Poissy · SIRET : 510 045 826 00037 · NDA : 11 78 83415 78<br />
+    Contact : contact@ba-formation.fr · 06 62 16 60 41 · Formation conforme à l'arrêté du 12 février 2024 et au décret n° 2025-922.
+  </footer>
+
+  <script>
+    const chapters = [
+      'accueil', 'mission1', 'mission2', 'mission3', 'mission4',
+      'mission5', 'mission6', 'mission7', 'memo', 'quiz'
+    ];
+
+    function openTab(targetId, updateHash = true) {
+      if (!chapters.includes(targetId)) targetId = 'accueil';
+
+      document.querySelectorAll('.chapter-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === targetId);
+      });
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isActive = btn.dataset.target === targetId;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        if (isActive) {
+          btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+      });
+
+      const idx = chapters.indexOf(targetId);
+      document.getElementById('btn-prev').disabled = (idx === 0);
+      document.getElementById('btn-next').disabled = (idx === chapters.length - 1);
+      document.getElementById('step-indicator').textContent = `${idx + 1} / ${chapters.length}`;
+
+      if (updateHash) {
+        history.replaceState(null, '', '#' + targetId);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function stepChapter(delta) {
+      const current = document.querySelector('.chapter-panel.active').id;
+      const idx = chapters.indexOf(current);
+      const nextIdx = Math.max(0, Math.min(chapters.length - 1, idx + delta));
+      openTab(chapters[nextIdx]);
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => openTab(btn.dataset.target));
+    });
+
+    window.addEventListener('hashchange', () => {
+      const hash = window.location.hash.replace('#', '');
+      if (hash) openTab(hash, false);
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const hash = window.location.hash.replace('#', '');
+      openTab(hash || 'accueil', false);
+    });
+
+    function gradeQuiz() {
+      const items = document.querySelectorAll('#quiz-container .quiz-item');
+      let score = 0;
+      items.forEach(item => {
+        const correct = item.dataset.answer;
+        const opts = item.querySelectorAll('.quiz-opt');
+        opts.forEach(opt => {
+          opt.classList.remove('correct', 'wrong');
+          const radio = opt.querySelector('input');
+          if (radio.value === correct) {
+            opt.classList.add('correct');
+          }
+          if (radio.checked) {
+            if (radio.value === correct) {
+              score++;
+            } else {
+              opt.classList.add('wrong');
+            }
+          }
+        });
+      });
+
+      const res = document.getElementById('quiz-result');
+      let msg = '';
+      if (score === 8) msg = '8 / 8 : Maîtrise parfaite ! Vous êtes prêt pour la gestion sanitaire en cuisine.';
+      else if (score >= 6) msg = `${score} / 8 : Très bon niveau ! Relisez simplement les points surlignés en rouge.`;
+      else if (score >= 4) msg = `${score} / 8 : Bon début, reprenez les missions correspondantes pour consolider vos acquis.`;
+      else msg = `${score} / 8 : Reprenez le livret depuis la Mission 1 avec votre formateur.`;
+
+      res.innerHTML = `<div class="callout-title">Votre résultat</div><p style="font-size:0.95rem;"><strong>${msg}</strong></p>`;
+      res.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
